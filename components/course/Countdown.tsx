@@ -6,13 +6,21 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 export default function Countdown() {
   const { schedule, waLink } = useCourse();
-  const { phase, parts } = useDeadline();
+  const { phase, parts, open } = useDeadline();
   const c = schedule.clock;
   return (
     <section className="clock grid-bg" id="clock" aria-live="off">
       <div className="clock-in">
         <p className="label">{c.label}</p>
-        {phase === 'closed' ? (
+        {open ? (
+          <>
+            <h2 className="clock-t">{c.openTitle}</h2>
+            <p className="lead">{c.openLine}</p>
+            <a className="btn btn-main" href="#join">
+              Join the program
+            </a>
+          </>
+        ) : phase === 'closed' ? (
           <>
             <h2 className="clock-t">{c.closedTitle}</h2>
             <p className="lead">{c.closedLine}</p>

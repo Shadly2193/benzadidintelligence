@@ -65,7 +65,7 @@ export async function POST(req: Request) {
   const { data: page } = await supabase.from("course_pages").select("published").eq("slug", SLUG).maybeSingle();
   const c = mergeCourse(page?.published);
   const now = Date.now();
-  const phase = now <= Date.parse(c.schedule.earlyBirdEnd) ? "early" : now <= Date.parse(c.schedule.regEnd) ? "regular" : null;
+  const phase = c.schedule.alwaysOpen ? "regular" : now <= Date.parse(c.schedule.earlyBirdEnd) ? "early" : now <= Date.parse(c.schedule.regEnd) ? "regular" : null;
   if (!phase) return fail(403, c.join.closedNote);
 
   // rate limit per hashed IP

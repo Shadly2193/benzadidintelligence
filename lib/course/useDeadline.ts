@@ -25,7 +25,8 @@ export function useDeadline(tick = 1000) {
     return () => window.clearInterval(id);
   }, [tick]);
 
-  const phase: Phase = now === null ? 'early' : phaseAt(now, EARLY, REG);
+  const open = !!schedule.alwaysOpen;
+  const phase: Phase = open ? 'regular' : now === null ? 'early' : phaseAt(now, EARLY, REG);
   const target = phase === 'early' ? EARLY : REG;
   const left = now === null ? null : Math.max(0, target - now);
   const parts =
@@ -38,5 +39,5 @@ export function useDeadline(tick = 1000) {
           Math.floor(left / 1000) % 60,
         ];
   const amount = phase === 'early' ? schedule.earlyBirdAmount : price.amount;
-  return { ready: now !== null, phase, parts, amount };
+  return { ready: now !== null, phase, parts, amount, open };
 }

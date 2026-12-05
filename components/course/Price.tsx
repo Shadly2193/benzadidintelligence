@@ -8,7 +8,7 @@ export default function Price() {
   const { price, riskFree, schedule, waLink } = useCourse();
   const [mode, setMode] = useState<'full' | 'part'>('full');
   const [ref, seen] = useInViewOnce<HTMLDivElement>(0.5);
-  const { phase } = useDeadline(60000);
+  const { phase, open } = useDeadline(60000);
   const early = phase === 'early';
   const closed = phase === 'closed';
   const full = useCountUp(price.amount, seen, 1200);
@@ -45,7 +45,7 @@ export default function Price() {
                 {fmt(full)} <em>{price.currency}</em>
               </b>
               <span>Pay in full, or 12,000 + 12,000</span>
-              <span className="pt-when">Register until {schedule.regEndLabel}</span>
+              <span className="pt-when">{open ? 'Open now' : `Register until ${schedule.regEndLabel}`}</span>
             </div>
             <div className={cx('pt pt-eb', !early && 'over')}>
               <small>EARLY BIRD</small>
@@ -86,7 +86,8 @@ export default function Price() {
           </p>
           <p className="urg">
             {phase === 'early' && <>{schedule.priceUpNote} Registration closes {schedule.regEndLabel}.</>}
-            {phase === 'regular' && <>Registration closes {schedule.regEndLabel}. No late entry.</>}
+            {open && <>{schedule.clock.openLine}</>}
+            {phase === 'regular' && !open && <>Registration closes {schedule.regEndLabel}. No late entry.</>}
             {closed && <>Registration is closed for this batch.</>}
           </p>
           <ul>

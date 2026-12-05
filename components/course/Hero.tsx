@@ -27,7 +27,7 @@ function Decrypt({ text }: { text: string }) {
 /** Small "prompt -> result" loop. Each run takes about 1.2 seconds. */
 function SeatLine() {
   const { hero, schedule } = useCourse();
-  const { ready, phase, parts } = useDeadline(60000);
+  const { ready, phase, parts, open } = useDeadline(60000);
   const days = parts ? parts[0] : 0;
   const when = days > 0 ? `${days} day${days === 1 ? '' : 's'}` : 'less than a day';
   let text: string = hero.seatNote;
@@ -35,9 +35,10 @@ function SeatLine() {
   if (ready && phase === 'early') text = `Early bird ends in ${when}`;
   if (ready && phase === 'regular') text = `Registration closes in ${when}`;
   if (ready && phase === 'closed') text = 'Registration is closed';
+  if (open) text = schedule.clock.openTitle;
   return (
     <div className="seat">
-      <span className="pulse" /> {text} · Classes start {schedule.classStartLabel}
+      <span className="pulse" /> {text}{!open && <> · Classes start {schedule.classStartLabel}</>}
     </div>
   );
 }

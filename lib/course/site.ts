@@ -16,12 +16,16 @@ export const schedule = {
   regEnd: '2026-11-30T23:59:59+06:00',
   regEndLabel: '30 November',
   priceUpNote: 'Price goes up to 24,000 BDT on 21 November.',
+  /** On: the form stays open whatever the dates say (classes already running). */
+  alwaysOpen: false,
   clock: {
     label: 'SEATS CLOSE SOON',
     earlyTitle: 'Early bird price ends in',
     regTitle: 'Registration closes in',
     closedTitle: 'Registration is closed.',
     closedLine: 'Message me on WhatsApp to hear about the next batch.',
+    openTitle: 'Classes are running. Join anytime.',
+    openLine: 'You get every past class recording, so you can catch up.',
     units: ['Days', 'Hours', 'Minutes', 'Seconds'],
   },
 };

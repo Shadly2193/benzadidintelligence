@@ -278,7 +278,7 @@ export default function CourseEditor() {
     const r = Date.parse(c.schedule.regEnd);
     const s = Date.parse(c.schedule.classStart);
     if ([e, r, s].some(Number.isNaN)) return "One of the dates is not valid. Pick it again from the calendar.";
-    if (!(e <= r && r <= s)) return "Dates are out of order: early bird end ≤ registration end ≤ class start.";
+    if (!(e <= r && (r <= s || c.schedule.alwaysOpen))) return "Dates are out of order: early bird end ≤ registration end ≤ class start.";
     if (!/^\d{8,15}$/.test(c.whatsapp)) return "WhatsApp number must be digits only, with country code.";
     if (c.price.amount <= 0) return "Price must be more than 0.";
     return "";
