@@ -1,3 +1,4 @@
+import PageJsonLd from "@/components/seo/PageJsonLd";
 import { pageMetadata } from "@/lib/seo";
 import ServicePageTemplate from "@/components/sections/ServicePageTemplate";
 import GuidanceTutorialGrid from "@/components/sections/GuidanceTutorialGrid";
@@ -10,6 +11,8 @@ export async function generateMetadata() {
 export default async function MentorshipServicePage() {
   const [service, tutorials] = await Promise.all([getService("guidance"), getTutorials()]);
   return (
+    <>
+    <PageJsonLd page="guidance" service />
     <ServicePageTemplate
       service={service}
       afterHeroSlot={<GuidanceTutorialGrid tutorials={tutorials} />}
@@ -20,5 +23,6 @@ export default async function MentorshipServicePage() {
         </>
       }
     />
+    </>
   );
 }

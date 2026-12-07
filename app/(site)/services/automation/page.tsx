@@ -1,3 +1,4 @@
+import PageJsonLd from "@/components/seo/PageJsonLd";
 import { pageMetadata } from "@/lib/seo";
 import ServicePageTemplate from "@/components/sections/ServicePageTemplate";
 import ServiceVideoGrid from "@/components/ui/ServiceVideoGrid";
@@ -29,10 +30,13 @@ export async function generateMetadata() {
 export default async function AutomationServicePage() {
   const service = await getService("automation");
   return (
+    <>
+    <PageJsonLd page="automation" service />
     <ServicePageTemplate
       service={service}
       afterHeroSlot={videoSlot}
       whatYouGetHeadline="Everything automated. Nothing left on your plate."
     />
+    </>
   );
 }

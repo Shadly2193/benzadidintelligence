@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import Cal, { getCalApi } from "@calcom/embed-react";
 import { createClient } from "@/lib/supabase/client";
+import { trackLead } from "@/lib/analytics";
 
 interface Social { label: string; href: string; icon: string }
 interface ServiceOption { slug: string; title: string }
@@ -53,6 +54,7 @@ export default function ContactPage({ contactEmail: CONTACT_EMAIL, socials: SOCI
       cal("on", {
         action: "bookingSuccessful",
         callback: async () => {
+          trackLead("contact_booking");
           if (leadSavedRef.current || !nameRef.current || !emailRef.current) return;
           leadSavedRef.current = true;
           const supabase = createClient();

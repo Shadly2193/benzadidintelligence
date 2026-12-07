@@ -1,3 +1,4 @@
+import PageJsonLd from "@/components/seo/PageJsonLd";
 import { pageMetadata } from "@/lib/seo";
 import ServicePageTemplate from "@/components/sections/ServicePageTemplate";
 import ServiceVideoGrid from "@/components/ui/ServiceVideoGrid";
@@ -41,11 +42,14 @@ export default async function ContentPage() {
   );
 
   return (
+    <>
+    <PageJsonLd page="content" service />
     <ServicePageTemplate
       service={service}
       afterHeroSlot={videoSlot}
       beforeWhatYouGetSlot={storytellingSlot}
       whatYouGetHeadline="Content that stops the scroll - built to perform."
     />
+    </>
   );
 }

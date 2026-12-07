@@ -90,6 +90,7 @@ export type Profile = {
   jobTitles: string[];
   knowsAbout: string[];
   sameAs: string[];
+  orgSameAs: string[];
   image: string;
 };
 
@@ -118,9 +119,16 @@ export const DEFAULT_PROFILE: Profile = {
     "Dentistry",
   ],
   sameAs: [
-    "https://www.youtube.com/@benzadidintelligence",
+    "https://www.facebook.com/shadly.benzadid/",
+    "https://www.linkedin.com/in/dr-md-shadly-benzadid-5b3402193/",
+    "https://www.instagram.com/mr.benzadid/",
+  ],
+  orgSameAs: [
     "https://www.facebook.com/Mr.Benzadid/",
-    "https://www.linkedin.com/in/md-shadly-benzadid-5b3402193",
+    "https://www.instagram.com/benzadidintelligence/",
+    "https://www.youtube.com/@benzadidintelligence",
+    "https://www.pinterest.com/benzadidintelligence/",
+    "https://www.tiktok.com/@benzadid.intelligence",
   ],
   image: "/images/about-today-work-page.jpeg",
 };

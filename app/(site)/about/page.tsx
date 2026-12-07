@@ -1,3 +1,4 @@
+import PageJsonLd from "@/components/seo/PageJsonLd";
 import { pageMetadata, getAboutMore, getAboutPhoto } from "@/lib/seo";
 import AboutPageClient from "@/components/sections/AboutPageClient";
 import AboutMore from "@/components/sections/AboutMore";
@@ -21,6 +22,8 @@ export default async function AboutPage() {
   return (
     <>
       <FaqJsonLd items={more.faq} />
+      <PageJsonLd page="about" />
+      <h1 className="sr-only">Dr. Md. Shadly Benzadid</h1>
       <AboutPageClient
         intro={intro}
         timeline={timeline}

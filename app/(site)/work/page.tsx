@@ -1,3 +1,4 @@
+import PageJsonLd from "@/components/seo/PageJsonLd";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import WorkHero from "@/components/sections/WorkHero";
@@ -35,6 +36,7 @@ export default async function WorkPage() {
 
   return (
     <div className="min-h-screen bg-transparent">
+      <PageJsonLd page="work" />
       <WorkHero />
 
       <div id="work-start">

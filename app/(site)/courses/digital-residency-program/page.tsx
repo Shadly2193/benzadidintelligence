@@ -20,6 +20,7 @@ import Track from "@/components/course/Track";
 import Walkaway from "@/components/course/Walkaway";
 import WhoFor from "@/components/course/WhoFor";
 import CourseJsonLd from "@/components/seo/CourseJsonLd";
+import PageJsonLd from "@/components/seo/PageJsonLd";
 import "@/components/course/course.css";
 import { CourseProvider } from "@/lib/course/content";
 import { mergeCourse } from "@/lib/course/defaults";
@@ -80,6 +81,7 @@ export default async function DigitalResidencyPage({
   const { content, preview } = await loadContent(p === "1");
   return (
     <CourseProvider value={content}>
+      <PageJsonLd page="course" path="/courses/digital-residency-program" />
       <CourseJsonLd
         amount={(content as any).price?.amount}
         currency={(content as any).price?.currency}

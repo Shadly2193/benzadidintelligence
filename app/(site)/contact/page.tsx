@@ -1,3 +1,4 @@
+import PageJsonLd from "@/components/seo/PageJsonLd";
 import { pageMetadata } from "@/lib/seo";
 import ContactPageClient from "@/components/sections/ContactPageClient";
 import { createClient } from "@/lib/supabase/server";
@@ -23,5 +24,10 @@ export async function generateMetadata() {
 
 export default async function ContactPage() {
   const { contactEmail, socials, services } = await getContactData();
-  return <ContactPageClient contactEmail={contactEmail} socials={socials} services={services} />;
+  return (
+    <>
+      <PageJsonLd page="contact" />
+      <ContactPageClient contactEmail={contactEmail} socials={socials} services={services} />
+    </>
+  );
 }

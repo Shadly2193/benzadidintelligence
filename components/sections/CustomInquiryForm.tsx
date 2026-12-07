@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { trackLead } from "@/lib/analytics";
 
 const WHO = [
   "Doctor / Clinic",
@@ -136,6 +137,7 @@ export default function CustomInquiryForm({ startingFrom, delivery }: Props) {
       setError("Something went wrong saving your details. Please try again.");
       return;
     }
+    trackLead("custom");
     const q = new URLSearchParams({ from: "custom", name: name.trim(), email: email.trim(), service: "website" });
     router.push(`/contact?${q.toString()}`);
   }

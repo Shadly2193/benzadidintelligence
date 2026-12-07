@@ -1,3 +1,4 @@
+import PageJsonLd from "@/components/seo/PageJsonLd";
 import { pageMetadata, getWebsiteFaq } from "@/lib/seo";
 import FaqJsonLd from "@/components/seo/FaqJsonLd";
 import WebsiteServicePageClient from "@/components/sections/WebsiteServicePageClient";
@@ -18,6 +19,7 @@ export default async function WebsiteServicePage() {
   return (
     <>
     <FaqJsonLd items={faq} />
+    <PageJsonLd page="website" service />
     <WebsiteServicePageClient
       service={service}
       videos={videos}

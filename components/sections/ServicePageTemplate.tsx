@@ -52,9 +52,9 @@ export default function ServicePageTemplate({
   whatYouGetOverride,
   afterAllSlot,
 }: ServicePageTemplateProps) {
-  const heroRef = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLHeadingElement>(null);
   const pinRef = useRef<HTMLElement>(null);
-  const wordsWrapRef = useRef<HTMLDivElement>(null);
+  const wordsWrapRef = useRef<HTMLHeadingElement>(null);
 
   const painLines = service.pain.split("\n");
 
@@ -105,11 +105,11 @@ export default function ServicePageTemplate({
           <p className="section-label mb-6 justify-center">
             {service.title.toUpperCase()}
           </p>
-          <div ref={wordsWrapRef}>
+          <h1 ref={wordsWrapRef} style={{ cursor: "auto", transform: "none" }}>
             {painLines.map((line, i) => (
-              <div
+              <span
                 key={i}
-                className={`font-black leading-tight mb-2 ${
+                className={`block font-black leading-tight mb-2 ${
                   painLines.length > 2
                     ? "text-lg sm:text-xl md:text-3xl lg:text-4xl"
                     : "text-xl sm:text-2xl md:text-5xl lg:text-6xl mb-4"
@@ -123,9 +123,9 @@ export default function ServicePageTemplate({
                     {wi < line.split(" ").length - 1 ? " " : ""}
                   </span>
                 ))}
-              </div>
+              </span>
             ))}
-          </div>
+          </h1>
         </div>
         <ScrollCue containerRef={pinRef} />
       </section>

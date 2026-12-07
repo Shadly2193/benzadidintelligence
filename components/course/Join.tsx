@@ -2,6 +2,7 @@
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import { useCourse } from '@/lib/course/content';
 import { useDeadline } from '@/lib/course/useDeadline';
+import { trackLead } from '@/lib/analytics';
 
 const MINI = [
   <span className="mini" key="1"><i /><i /><i /></span>,
@@ -58,6 +59,7 @@ export default function Join() {
     }
     setSending(false);
     if (saved) {
+      trackLead('course');
       setOk('');
       setDoneName(String(f.get('name') ?? '').trim());
       form.reset();

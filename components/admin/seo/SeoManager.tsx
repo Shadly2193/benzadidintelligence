@@ -150,7 +150,8 @@ export default function SeoManager() {
           <Field label="Other spellings of your name" hint="one per line" area value={profile.alternateNames.join("\n")} onChange={(v) => setProfile({ ...profile, alternateNames: lines(v) })} />
           <Field label="Titles / roles" hint="one per line" area rows={4} value={profile.jobTitles.join("\n")} onChange={(v) => setProfile({ ...profile, jobTitles: lines(v) })} />
           <Field label="Topics you are known for" hint="one per line" area rows={6} value={profile.knowsAbout.join("\n")} onChange={(v) => setProfile({ ...profile, knowsAbout: lines(v) })} />
-          <Field label="Your profile links" hint="one per line, full https link" area value={profile.sameAs.join("\n")} onChange={(v) => setProfile({ ...profile, sameAs: lines(v) })} />
+          <Field label="Your personal profile links" hint="one per line, full https link (your own Facebook, LinkedIn, Instagram)" area value={profile.sameAs.join("\n")} onChange={(v) => setProfile({ ...profile, sameAs: lines(v) })} />
+          <Field label="Benzadid Intelligence profile links" hint="one per line, full https link (Facebook page, Instagram, YouTube, Pinterest, TikTok)" area value={(profile.orgSameAs ?? []).join("\n")} onChange={(v) => setProfile({ ...profile, orgSameAs: lines(v) })} />
         </Card>
 
         <Card title="About page: extra sections" sub="Who is, journey, what I do now, numbers and FAQ, shown above “Ready to work together?”." onSave={async () => { await save("about_more", about); await save("about_photo", { url: aboutPhoto.trim() }); }}>

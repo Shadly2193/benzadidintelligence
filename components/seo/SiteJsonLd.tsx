@@ -30,13 +30,15 @@ export default async function SiteJsonLd() {
         sameAs: p.sameAs,
       },
       {
-        "@type": "Organization",
+        "@type": ["Organization", "ProfessionalService"],
         "@id": orgId,
         name: "Benzadid Intelligence",
         url: SITE_URL,
         logo: `${SITE_URL}/images/logo.png`,
+        image: `${SITE_URL}/images/logo.png`,
         founder: { "@id": personId },
-        sameAs: p.sameAs,
+        areaServed: { "@type": "Country", name: "Bangladesh" },
+        sameAs: p.orgSameAs ?? [],
         description:
           "AI-powered websites for doctors and dental clinics, AI agents and automation, and digital marketing coaching for doctors.",
       },
